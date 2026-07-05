@@ -1,6 +1,9 @@
+<%@page import="com.eazydeals.entities.Category"%>
+<%@page import="com.eazydeals.dao.CategoryDao"%>
+<%@page import="com.eazydeals.helper.ConnectionProvider"%>
 <%@page import="com.eazydeals.entities.Message"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset= UTF-8"
+	pageEncoding="UTF-8"%>
 <%@page errorPage="error_exception.jsp"%>
 <%
 Admin activeAdmin = (Admin) session.getAttribute("activeAdmin");
@@ -11,11 +14,18 @@ if (activeAdmin == null) {
 	return;
 }
 %>
+<%
+CategoryDao categoryDao =
+    new CategoryDao(ConnectionProvider.getConnection());
+
+List<Category> categoryList =
+    categoryDao.getAllCategories();
+%>
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
-<title>Admin Page</title>
+<meta charset="UTF-8">
+<title>NovaMart-Admin Page</title>
 <%@include file="Components/common_css_js.jsp"%>
 <style type="text/css">
 .cus-active {

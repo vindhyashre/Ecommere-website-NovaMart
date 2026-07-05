@@ -1,7 +1,11 @@
+<%@page import="java.util.List"%>
+<%@page import="com.eazydeals.entities.Category"%>
+<%@page import="com.eazydeals.dao.CategoryDao"%>
+<%@page import="com.eazydeals.helper.ConnectionProvider"%>
 <%@page import="com.eazydeals.entities.Message"%>
 <%@page errorPage="error_exception.jsp"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 <%
 Admin activeAdmin = (Admin) session.getAttribute("activeAdmin");
 if (activeAdmin == null) {
@@ -11,10 +15,17 @@ if (activeAdmin == null) {
 	return;
 }
 %>
+<%
+CategoryDao categoryDao =
+    new CategoryDao(ConnectionProvider.getConnection());
+
+List<Category> categoryList =
+    categoryDao.getAllCategories();
+%>
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
 <title>Update Category</title>
 <%@include file="Components/common_css_js.jsp"%>
 </head>
@@ -48,7 +59,7 @@ if (activeAdmin == null) {
 							</div>
 							<div class="mb-3">
 								<label class="form-label"><b>Uploaded Image:&nbsp;</b></label><%=category.getCategoryImage()%>&emsp;<img
-									src="Product_imgs\<%=category.getCategoryImage()%>"
+									src="Images/Product_imgs/<%=category.getCategoryImage()%>"
 									style="width: 80px; height: 80px; width: auto;">
 								<input type="hidden" name="image" value="<%=category.getCategoryImage()%>">
 							</div>

@@ -10,172 +10,264 @@ import com.eazydeals.entities.Cart;
 
 public class CartDao {
 
-	private Connection con;
+    private Connection con;
 
-	public CartDao(Connection con) {
-		super();
-		this.con = con;
-	}
+    public CartDao(Connection con) {
+        this.con = con;
+    }
 
-	public boolean addToCart(Cart cart) {
-		boolean flag = false;
-		try {
-			String query = "insert into cart(uid, pid, quantity) values(?,?,?)";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, cart.getUserId());
-			psmt.setInt(2, cart.getProductId());
-			psmt.setInt(3, cart.getQuantity());
+    public boolean addToCart(Cart cart) {
 
-			psmt.executeUpdate();
-			flag = true;
+        boolean flag = false;
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return flag;
-	}
+        try {
 
-	public List<Cart> getCartListByUserId(int uid) {
-		List<Cart> list = new ArrayList<Cart>();
-		try {
-			String query = "select * from cart where uid = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, uid);
+            String query =
+                "insert into cart(user_id, product_id, quantity) values(?,?,?)";
 
-			ResultSet rs = psmt.executeQuery();
-			while (rs.next()) {
-				Cart cart = new Cart();
-				cart.setCartId(rs.getInt("id"));
-				cart.setUserId(rs.getInt("uid"));
-				cart.setProductId(rs.getInt("pid"));
-				cart.setQuantity(rs.getInt("quantity"));
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
 
-				list.add(cart);
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return list;
-	}
+            psmt.setInt(1, cart.getUserId());
+            psmt.setInt(2, cart.getProductId());
+            psmt.setInt(3, cart.getQuantity());
 
-	public int getQuantity(int uid, int pid) {
-		int qty = 0;
-		try {
-			String query = "select * from cart where uid = ? and pid = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, uid);
-			psmt.setInt(2, pid);
+            psmt.executeUpdate();
 
-			ResultSet rs = psmt.executeQuery();
-			while (rs.next()) {
-				qty = rs.getInt("quantity");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return qty;
-	}
+            flag = true;
 
-	public int getQuantityById(int id) {
-		int qty = 0;
-		try {
-			String query = "select * from cart where id = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, id);
-			ResultSet rs = psmt.executeQuery();
-			while (rs.next()) {
-				qty = rs.getInt("quantity");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return qty;
-	}
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
-	public void updateQuantity(int id, int qty) {
+        return flag;
+    }
 
-		try {
-			String query = "update cart set quantity = ? where id = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, qty);
-			psmt.setInt(2, id);
+    public List<Cart> getCartListByUserId(int uid) {
 
-			psmt.executeUpdate();
+        List<Cart> list = new ArrayList<Cart>();
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+        try {
 
-	public void removeProduct(int cid) {
-		try {
-			String query = "delete from cart where id = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, cid);
+            String query =
+                "select * from cart where user_id=?";
 
-			psmt.executeUpdate();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
 
-	public void removeAllProduct() {
-		try {
-			String query = "delete from cart";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.executeUpdate();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+            psmt.setInt(1, uid);
 
-	public int getIdByUserIdAndProductId(int uid, int pid) {
-		int cid = 0;
-		try {
-			String query = "select * from cart where uid = ? and pid = ?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, uid);
-			psmt.setInt(2, pid);
+            ResultSet rs = psmt.executeQuery();
 
-			ResultSet rs = psmt.executeQuery();
-			while (rs.next()) {
-				cid = rs.getInt("id");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return cid;
-	}
+            while (rs.next()) {
 
-	public int getCartCountByUserId(int uid) {
-		int count = 0;
-		try {
-			String query = "select count(*) from cart where uid=?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, uid);
+                Cart cart = new Cart();
 
-			ResultSet rs = psmt.executeQuery();
-			rs.next();
-			count = rs.getInt(1);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return count;
-	}
+                cart.setCartId(rs.getInt("cart_id"));
+                cart.setUserId(rs.getInt("user_id"));
+                cart.setProductId(rs.getInt("product_id"));
+                cart.setQuantity(rs.getInt("quantity"));
 
-	public int getProductId(int cid) {
-		int pid = 0;
-		try {
-			String query = "select pid from cart where id=?";
-			PreparedStatement psmt = this.con.prepareStatement(query);
-			psmt.setInt(1, cid);
-			ResultSet rs = psmt.executeQuery();
-			rs.next();
-			pid = rs.getInt(1);
-			
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return pid;
-	}
+                list.add(cart);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return list;
+    }
+
+    public int getQuantity(int uid, int pid) {
+
+        int qty = 0;
+
+        try {
+
+            String query =
+                "select * from cart where user_id=? and product_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, uid);
+            psmt.setInt(2, pid);
+
+            ResultSet rs = psmt.executeQuery();
+
+            while (rs.next()) {
+                qty = rs.getInt("quantity");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return qty;
+    }
+
+    public int getQuantityById(int id) {
+
+        int qty = 0;
+
+        try {
+
+            String query =
+                "select * from cart where cart_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, id);
+
+            ResultSet rs = psmt.executeQuery();
+
+            while (rs.next()) {
+                qty = rs.getInt("quantity");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return qty;
+    }
+
+    public void updateQuantity(int id, int qty) {
+
+        try {
+
+            String query =
+                "update cart set quantity=? where cart_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, qty);
+            psmt.setInt(2, id);
+
+            psmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void removeProduct(int cid) {
+
+        try {
+
+            String query =
+                "delete from cart where cart_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, cid);
+
+            psmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public int getCartCountByUserId(int uid) {
+
+        int count = 0;
+
+        try {
+
+            String query =
+                "select count(*) from cart where user_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, uid);
+
+            ResultSet rs = psmt.executeQuery();
+
+            rs.next();
+
+            count = rs.getInt(1);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return count;
+    }
+    public int getIdByUserIdAndProductId(int uid, int pid) {
+
+        int id = 0;
+
+        try {
+
+            String query =
+                "select cart_id from cart where user_id=? and product_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, uid);
+            psmt.setInt(2, pid);
+
+            ResultSet rs = psmt.executeQuery();
+
+            while (rs.next()) {
+                id = rs.getInt("cart_id");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return id;
+    }
+ // get product id using cart id
+    public int getProductId(int cid) {
+
+        int pid = 0;
+
+        try {
+
+            String query =
+                "select product_id from cart where cart_id=?";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.setInt(1, cid);
+
+            ResultSet rs = psmt.executeQuery();
+
+            while (rs.next()) {
+                pid = rs.getInt("product_id");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return pid;
+    }
+
+    // remove all products from cart
+    public void removeAllProduct() {
+
+        try {
+
+            String query =
+                "delete from cart";
+
+            PreparedStatement psmt =
+                this.con.prepareStatement(query);
+
+            psmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

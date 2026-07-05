@@ -28,13 +28,20 @@ public class OrderOperationServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		HttpSession session = request.getSession();
+
 		String from = (String) session.getAttribute("from");
+
+		if(from == null){
+			response.sendRedirect("checkout.jsp");
+			return;
+		}
+
 		String paymentType = request.getParameter("payementMode");
 		User user = (User) session.getAttribute("activeUser");
 		String orderId = OrderIdGenerator.getOrderId();
 		String status = "Order Placed";
 
-		if (from.trim().equals("cart")) {
+		if (from != null && from.trim().equals("cart")) {
 			try {
 
 				Order order = new Order(orderId, status, paymentType, user.getUserId());
@@ -65,7 +72,7 @@ public class OrderOperationServlet extends HttpServlet {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-		} else if (from.trim().equals("buy")) {
+		} else if (from != null && from.trim().equals("buy")) {
 
 			try {
 

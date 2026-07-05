@@ -11,27 +11,26 @@ User user = (User) session.getAttribute("activeUser");
 Admin admin = (Admin) session.getAttribute("activeAdmin");
 
 CategoryDao catDao = new CategoryDao(ConnectionProvider.getConnection());
-List<Category> categoryList = catDao.getAllCategories();
+List<Category> navCategoryList = catDao.getAllCategories();
 %>
-<style>
+<!-- <style>
 .navbar {
-	font-weight: 500;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
 
-.nav-link {
-	color: rgb(255 255 255/ 100%) !important;
+.nav-link:hover {
+    color: #ffd700 !important;
 }
-
 .dropdown-menu {
 	background-color: #ffffff !important;
 	border-color: #949494;
 }
-
 .dropdown-menu li a:hover {
-	background-color: #808080 !important;
-	color: white;
+    background-color: #2874f0 !important;
+    color: white !important;
 }
-</style>
+</style> -->
 <nav class="navbar navbar-expand-lg custom-color" data-bs-theme="dark">
 
 	<!-- admin nav bar -->
@@ -40,7 +39,7 @@ List<Category> categoryList = catDao.getAllCategories();
 	%>
 	<div class="container">
 		<a class="navbar-brand" href="admin.jsp"><i
-			class="fa-sharp fa-solid fa-house" style="color: #ffffff;"></i>&ensp;EazyDeals</a>
+			class="fa-sharp fa-solid fa-house" style="color: #ffffff;"></i>&ensp;NovaMart</a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
 			data-bs-target="#navbarSupportedContent"
 			aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -75,7 +74,7 @@ List<Category> categoryList = catDao.getAllCategories();
 	<!-- for all -->
 	<div class="container">
 		<a class="navbar-brand" href="index.jsp"><i
-			class="fa-sharp fa-solid fa-house" style="color: #ffffff;"></i>&ensp;EazyDeals</a>
+			class="fa-sharp fa-solid fa-house" style="color: #ffffff;"></i>&ensp;NovaMart</a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
 			data-bs-target="#navbarSupportedContent"
 			aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -85,7 +84,7 @@ List<Category> categoryList = catDao.getAllCategories();
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
 			<ul class="navbar-nav me-auto mb-2 mb-lg-0">
 				<li class="nav-item"><a class="nav-link" href="products.jsp"
-					role="button" aria-expanded="false"> Products </a>
+					role="button" aria-expanded="false"> Products </a></li>
 				<li class="nav-item dropdown"><a
 					class="nav-link dropdown-toggle" href="#" role="button"
 					data-bs-toggle="dropdown" aria-expanded="false"> Category </a>
@@ -93,7 +92,7 @@ List<Category> categoryList = catDao.getAllCategories();
 						<li><a class="dropdown-item" href="products.jsp?category=0">All
 								Products</a></li>
 						<%
-						for (Category c : categoryList) {
+						for (Category c : navCategoryList) {
 						%>
 						<li><a class="dropdown-item"
 							href="products.jsp?category=<%=c.getCategoryId()%>"><%=c.getCategoryName()%></a></li>

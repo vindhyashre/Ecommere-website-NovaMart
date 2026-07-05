@@ -1,6 +1,10 @@
+<%@page import="java.util.List"%>
+<%@page import="com.eazydeals.entities.Category"%>
+<%@page import="com.eazydeals.dao.CategoryDao"%>
+<%@page import="com.eazydeals.helper.ConnectionProvider"%>
 <%@page import="com.eazydeals.entities.Message"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 	<%@page errorPage="error_exception.jsp"%>
 <%@page import="com.eazydeals.dao.UserDao"%>
 <%@page import="com.eazydeals.entities.Product"%>
@@ -16,10 +20,17 @@ if (activeAdmin == null) {
 UserDao userDao = new UserDao(ConnectionProvider.getConnection());
 ProductDao productDao = new ProductDao(ConnectionProvider.getConnection());
 %>
+<%
+CategoryDao categoryDao =
+    new CategoryDao(ConnectionProvider.getConnection());
+
+List<Category> categoryList =
+    categoryDao.getAllCategories();
+%>
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
 <title>View Product's</title>
 <%@include file="Components/common_css_js.jsp"%>
 </head>
@@ -46,7 +57,7 @@ ProductDao productDao = new ProductDao(ConnectionProvider.getConnection());
 				String category = catDao.getCategoryName(prod.getCategoryId());
 			%>
 			<tr class="text-center">
-				<td><img src="Product_imgs\<%=prod.getProductImages()%>"
+				<td><img src="Images/Product_imgs/<%=prod.getProductImages()%>"
 					style="width: 60px; height: 60px; width: auto;"></td>
 				<td class="text-start"><%=prod.getProductName()%></td>
 				<td><%=category%></td>

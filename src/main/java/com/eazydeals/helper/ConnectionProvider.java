@@ -2,24 +2,35 @@ package com.eazydeals.helper;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import jakarta.servlet.http.HttpServlet;
 
-public class ConnectionProvider extends HttpServlet{
-	
-	private static final long serialVersionUID = 1L;
-	private static Connection connection;
+public class ConnectionProvider {
 
-	public static Connection getConnection() {
+    private static Connection con = null;
 
-		try {
-			if (connection == null) {
-				Class.forName("com.mysql.cj.jdbc.Driver");
-				connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/eazydeals", "root", "root");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return connection;
-	}
+    public static Connection getConnection() {
 
+        try {
+
+            if (con == null) {
+
+                Class.forName("com.mysql.cj.jdbc.Driver");
+
+                con = DriverManager.getConnection(
+                        "jdbc:mysql://localhost:3306/eazydeals",
+                        "root",
+                        "Vindhya@8105981934"
+                );
+
+                System.out.println("Database Connected Successfully!");
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return con;
+    }
 }

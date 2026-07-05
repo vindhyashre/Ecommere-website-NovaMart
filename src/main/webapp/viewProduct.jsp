@@ -2,8 +2,8 @@
 <%@page import="com.eazydeals.dao.ProductDao"%>
 <%@page import="com.eazydeals.entities.Product"%>
 <%@page errorPage="error_exception.jsp"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 	
 <%
 int productId = Integer.parseInt(request.getParameter("pid"));
@@ -13,7 +13,7 @@ Product product = (Product) productDao.getProductsByProductId(productId);
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
 <title>View Product</title>
 <%@include file="Components/common_css_js.jsp"%>
 <style type="text/css">
@@ -43,7 +43,7 @@ Product product = (Product) productDao.getProductsByProductId(productId);
 		<div class="row border border-3">
 			<div class="col-md-6">
 				<div class="container-fluid text-end my-3">
-					<img src="Product_imgs\<%=product.getProductImages()%>"
+					<img src="Images/Product_imgs/<%=product.getProductImages()%>"
 						class="card-img-top"
 						style="max-width: 100%; max-height: 500px; width: auto;">
 				</div>

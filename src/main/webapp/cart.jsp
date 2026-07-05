@@ -5,8 +5,8 @@
 <%@page import="com.eazydeals.dao.CartDao"%>
 <%@page errorPage="error_exception.jsp"%>
 
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 <%
 User activeUser = (User) session.getAttribute("activeUser");
 if (activeUser == null) {
@@ -19,7 +19,7 @@ if (activeUser == null) {
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
 <title>Shopping cart</title>
 <%@include file="Components/common_css_js.jsp"%>
 <style type="text/css">
@@ -78,7 +78,7 @@ if (activeUser == null) {
 						Product prod = productDao.getProductsByProductId(c.getProductId());						
 					%>
 					<tr class="text-center">
-						<td><img src="Product_imgs\<%=prod.getProductImages()%>"
+						<td><img src="Images/Product_imgs/<%=prod.getProductImages()%>"
 							style="width: 50px; height: 50px; width: auto;"></td>
 						<td class="text-start"><%=prod.getProductName()%></td>
 						<td>&#8377;<%=prod.getProductPriceAfterDiscount()%></td>

@@ -88,8 +88,8 @@ public class Product {
 		return productPrice;
 	}
 
-	public void setProductPrice(float productPrice) {
-		this.productPrice = productPrice;
+	public void setProductPrice(Float f) {
+		this.productPrice = f;
 	}
 
 	public int getProductDiscount() {

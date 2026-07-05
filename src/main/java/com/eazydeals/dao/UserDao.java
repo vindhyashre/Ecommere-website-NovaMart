@@ -19,12 +19,17 @@ public class UserDao {
 		this.con = con;
 	}
 
+	// save user
 	public boolean saveUser(User user) {
+
 		boolean flag = false;
 
 		try {
-			String query = "insert into user(name, email, password, phone, gender, address, city, pincode, state) values(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+			String query = "insert into user(user_name, user_email, user_password, user_phone, user_gender, user_address, user_city, user_pincode, user_state) values(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setString(1, user.getUserName());
 			psmt.setString(2, user.getUserEmail());
 			psmt.setString(3, user.getUserPassword());
@@ -36,37 +41,47 @@ public class UserDao {
 			psmt.setString(9, user.getUserState());
 
 			psmt.executeUpdate();
+
 			flag = true;
 
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+
 		return flag;
 	}
 
+	// login user
 	public User getUserByEmailPassword(String userEmail, String userPassword) {
+
 		User user = null;
+
 		try {
-			String query = "select * from user where email = ? and password = ?";
+
+			String query = "select * from user where user_email=? and user_password=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setString(1, userEmail);
 			psmt.setString(2, userPassword);
 
 			ResultSet set = psmt.executeQuery();
+
 			while (set.next()) {
+
 				user = new User();
 
-				user.setUserId(set.getInt("userid"));
-				user.setUserName(set.getString("name"));
-				user.setUserEmail(set.getString("email"));
-				user.setUserPassword(set.getString("password"));
-				user.setUserPhone(set.getString("phone"));
-				user.setUserGender(set.getString("gender"));
-				user.setDateTime(set.getTimestamp("registerdate"));
-				user.setUserAddress(set.getString("address"));
-				user.setUserCity(set.getString("city"));
-				user.setUserPincode(set.getString("pincode"));
-				user.setUserState(set.getString("state"));
+				user.setUserId(set.getInt("user_id"));
+				user.setUserName(set.getString("user_name"));
+				user.setUserEmail(set.getString("user_email"));
+				user.setUserPassword(set.getString("user_password"));
+				user.setUserPhone(set.getString("user_phone"));
+				user.setUserGender(set.getString("user_gender"));
+				user.setDateTime(set.getTimestamp("date_time"));
+				user.setUserAddress(set.getString("user_address"));
+				user.setUserCity(set.getString("user_city"));
+				user.setUserPincode(set.getString("user_pincode"));
+				user.setUserState(set.getString("user_state"));
 			}
 
 		} catch (Exception e) {
@@ -76,38 +91,54 @@ public class UserDao {
 		return user;
 	}
 
+	// get all users
 	public List<User> getAllUser() {
+
 		List<User> list = new ArrayList<User>();
+
 		try {
+
 			String query = "select * from user";
+
 			Statement statement = this.con.createStatement();
+
 			ResultSet set = statement.executeQuery(query);
+
 			while (set.next()) {
+
 				User user = new User();
-				user.setUserId(set.getInt("userid"));
-				user.setUserName(set.getString("name"));
-				user.setUserEmail(set.getString("email"));
-				user.setUserPassword(set.getString("password"));
-				user.setUserPhone(set.getString("phone"));
-				user.setUserGender(set.getString("gender"));
-				user.setDateTime(set.getTimestamp("registerdate"));
-				user.setUserAddress(set.getString("address"));
-				user.setUserCity(set.getString("city"));
-				user.setUserPincode(set.getString("pincode"));
-				user.setUserState(set.getString("state"));
-				
+
+				user.setUserId(set.getInt("user_id"));
+				user.setUserName(set.getString("user_name"));
+				user.setUserEmail(set.getString("user_email"));
+				user.setUserPassword(set.getString("user_password"));
+				user.setUserPhone(set.getString("user_phone"));
+				user.setUserGender(set.getString("user_gender"));
+				user.setDateTime(set.getTimestamp("date_time"));
+				user.setUserAddress(set.getString("user_address"));
+				user.setUserCity(set.getString("user_city"));
+				user.setUserPincode(set.getString("user_pincode"));
+				user.setUserState(set.getString("user_state"));
+
 				list.add(user);
 			}
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return list;
 	}
 
+	// update user address
 	public void updateUserAddresss(User user) {
+
 		try {
-			String query = "update user set address = ?, city = ?, pincode = ?, state = ? where userid = ?";
+
+			String query = "update user set user_address=?, user_city=?, user_pincode=?, user_state=? where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setString(1, user.getUserAddress());
 			psmt.setString(2, user.getUserCity());
 			psmt.setString(3, user.getUserPincode());
@@ -120,24 +151,35 @@ public class UserDao {
 			e.printStackTrace();
 		}
 	}
+
+	// update password
 	public void updateUserPasswordByEmail(String password, String mail) {
+
 		try {
-			String query = "update user set password = ? where email = ?";
+
+			String query = "update user set user_password=? where user_email=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setString(1, password);
 			psmt.setString(2, mail);
-			
+
 			psmt.executeUpdate();
-			
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 	}
 
+	// update user
 	public void updateUser(User user) {
+
 		try {
-			String query = "update user set name = ?, email = ?, phone = ?, gender = ?, address = ?, city = ?, pincode = ?, state = ? where userid = ?";
+
+			String query = "update user set user_name=?, user_email=?, user_phone=?, user_gender=?, user_address=?, user_city=?, user_pincode=?, user_state=? where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setString(1, user.getUserName());
 			psmt.setString(2, user.getUserEmail());
 			psmt.setString(3, user.getUserPhone());
@@ -155,102 +197,177 @@ public class UserDao {
 		}
 	}
 
+	// user count
 	public int userCount() {
+
 		int count = 0;
+
 		try {
+
 			String query = "select count(*) from user";
+
 			Statement stmt = con.createStatement();
+
 			ResultSet rs = stmt.executeQuery(query);
+
 			rs.next();
+
 			count = rs.getInt(1);
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return count;
 	}
 
+	// get user address
 	public String getUserAddress(int uid) {
+
 		String address = "";
+
 		try {
-			String query = "select address, city, pincode, state from user where userid = ?";
+
+			String query = "select user_address, user_city, user_pincode, user_state from user where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setInt(1, uid);
 
 			ResultSet rs = psmt.executeQuery();
+
 			rs.next();
-			address = rs.getString(1) + ", " + rs.getString(2) + "-" + rs.getString(3) + ", " + rs.getString(4);
+
+			address = rs.getString(1) + ", "
+					+ rs.getString(2) + "-"
+					+ rs.getString(3) + ", "
+					+ rs.getString(4);
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return address;
 	}
+
+	// get username
 	public String getUserName(int uid) {
+
 		String name = "";
+
 		try {
-			String query = "select name from user where userid = ?";
+
+			String query = "select user_name from user where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setInt(1, uid);
-			
+
 			ResultSet rs = psmt.executeQuery();
+
 			rs.next();
+
 			name = rs.getString(1);
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return name;
 	}
+
+	// get user email
 	public String getUserEmail(int uid) {
+
 		String email = "";
+
 		try {
-			String query = "select email from user where userid = ?";
+
+			String query = "select user_email from user where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setInt(1, uid);
-			
+
 			ResultSet rs = psmt.executeQuery();
+
 			rs.next();
+
 			email = rs.getString(1);
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return email;
 	}
+
+	// get user phone
 	public String getUserPhone(int uid) {
+
 		String phone = "";
+
 		try {
-			String query = "select phone from user where userid = ?";
+
+			String query = "select user_phone from user where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setInt(1, uid);
-			
+
 			ResultSet rs = psmt.executeQuery();
+
 			rs.next();
+
 			phone = rs.getString(1);
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return phone;
 	}
+
+	// delete user
 	public void deleteUser(int uid) {
+
 		try {
-			String query = "delete from user where userid = ?";
+
+			String query = "delete from user where user_id=?";
+
 			PreparedStatement psmt = this.con.prepareStatement(query);
+
 			psmt.setInt(1, uid);
+
 			psmt.executeUpdate();
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
+
+	// get all emails
 	public List<String> getAllEmail() {
+
 		List<String> list = new ArrayList<>();
+
 		try {
-			String query = "select email from user";
+
+			String query = "select user_email from user";
+
 			Statement statement = this.con.createStatement();
+
 			ResultSet set = statement.executeQuery(query);
+
 			while (set.next()) {
+
 				list.add(set.getString(1));
 			}
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
 		return list;
 	}
 }

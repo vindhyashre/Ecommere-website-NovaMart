@@ -50,18 +50,31 @@ public class LoginServlet extends HttpServlet {
 				String userName = request.getParameter("email");
 				String password = request.getParameter("password");
 
+				System.out.println("Entered Email: [" + userName + "]");
+				System.out.println("Entered Password: [" + password + "]");
+				
 				AdminDao adminDao = new AdminDao(ConnectionProvider.getConnection());
 				Admin admin = adminDao.getAdminByEmailPassword(userName, password);
-				
+				System.out.println("Admin Found: " + admin);
+				System.out.println("Admin Object = " + admin);
+
 				HttpSession session = request.getSession();
+
 				if (admin != null) {
-					session.setAttribute("activeAdmin", admin);
-					response.sendRedirect("admin.jsp");
+				    System.out.println("LOGIN SUCCESS");
+				    session.setAttribute("activeAdmin", admin);
+				    response.sendRedirect("admin.jsp");
 				} else {
-					Message message = new Message("Invalid details! Try again!!", "error", "alert-danger");
-					session.setAttribute("message", message);
-					response.sendRedirect("adminlogin.jsp");
-					return;
+				    System.out.println("LOGIN FAILED");
+
+				    Message message = new Message(
+				        "Invalid details! Try again!!",
+				        "error",
+				        "alert-danger"
+				    );
+
+				    session.setAttribute("message", message);
+				    response.sendRedirect("adminlogin.jsp");
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
